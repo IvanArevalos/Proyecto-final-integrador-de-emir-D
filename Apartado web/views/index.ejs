@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rough Motorway - Motos Custom</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+  <h1>ROUGH MOTORWAY</h1>
+  <nav>
+    <a href="/">Inicio</a>
+    <a href="/catalogo">Catálogo</a>
+    <a href="/custom">Custom</a>
+    <a href="/pedidos">Pedidos</a>
+    <a href="/seguimiento">Seguimiento</a>
+
+    <% if (!usuario) { %>
+      <a href="/login">Iniciar Sesión</a>
+      <a href="/registro">Registro</a>
+    <% } else { %>
+      <span class="usuario-icono" title="Usuario logueado">
+        👤 <%= usuario.nombre %>
+      </span>
+      <a href="/logout" class="cerrar-sesion">Cerrar sesión</a>
+    <% } %>
+  </nav>
+</header>
+
+  <main>
+    <section class="hero">
+      <h2>Diseño y Fabricación de Motos Custom</h2>
+      <p>Creamos la moto de tus sueños. Diseños únicos, fabricación artesanal.</p>
+      <p>Desde choppers clásicos hasta cafe racers modernos, hacemos realidad tu visión.</p>
+      <div class="hero-buttons">
+        <a href="/catalogo" class="btn">Ver Catálogo</a>
+        <a href="/custom" class="btn btn-secondary">Moto Personalizada</a>
+      </div>
+    </section>
+
+    <section class="info">
+      <div class="info-card">
+        <h3>Diseño Único</h3>
+        <p>Cada moto es una obra de arte diseñada específicamente para vos.</p>
+      </div>
+      <div class="info-card">
+        <h3>Fabricación Artesanal</h3>
+        <p>Trabajamos cada detalle a mano con materiales de primera calidad.</p>
+      </div>
+      <div class="info-card">
+        <h3>Seguimiento en Tiempo Real</h3>
+        <p>Mira el progreso de tu moto mientras la fabricamos en nuestro taller.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Rough Motorway - Motos Custom | Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>

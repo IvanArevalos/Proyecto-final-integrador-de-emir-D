@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moto Personalizada - Rough Motorway</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+  <h1>ROUGH MOTORWAY</h1>
+  <nav>
+    <a href="/">Inicio</a>
+    <a href="/catalogo">Catálogo</a>
+    <a href="/custom">Custom</a>
+    <a href="/pedidos">Pedidos</a>
+    <a href="/seguimiento">Seguimiento</a>
+
+    <% if (!usuario) { %>
+      <a href="/login">Iniciar Sesión</a>
+      <a href="/registro">Registro</a>
+    <% } else { %>
+      <span class="usuario-icono" title="Usuario logueado">
+        👤 <%= usuario.nombre %>
+      </span>
+      <a href="/logout" class="cerrar-sesion">Cerrar sesión</a>
+    <% } %>
+  </nav>
+</header>
+
+  <main>
+    <section class="form-container">
+      <h2>Solicitar Moto Personalizada</h2>
+      <p style="text-align: center; color: #888;">Contanos tu idea y te hacemos un presupuesto personalizado</p>
+      <form action="/custom" method="POST">
+        <textarea name="descripcion" rows="6" placeholder="Describe tu moto ideal: estilo, colores, características especiales..." required></textarea>
+        <input type="number" name="presupuesto" placeholder="Presupuesto aproximado (USD)" step="100" min="5000">
+        <button type="submit">Enviar Solicitud</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Rough Motorway - Motos Custom | Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>

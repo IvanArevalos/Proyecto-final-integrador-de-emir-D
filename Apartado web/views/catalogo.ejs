@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Catálogo | Rough Motorway</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+  <h1>ROUGH MOTORWAY</h1>
+  <nav>
+    <a href="/">Inicio</a>
+    <a href="/catalogo">Catálogo</a>
+    <a href="/custom">Custom</a>
+    <a href="/pedidos">Pedidos</a>
+    <a href="/seguimiento">Seguimiento</a>
+
+    <% if (!usuario) { %>
+      <a href="/login">Iniciar Sesión</a>
+      <a href="/registro">Registro</a>
+    <% } else { %>
+      <span class="usuario-icono" title="Usuario logueado">
+        👤 <%= usuario.nombre %>
+      </span>
+      <a href="/logout" class="cerrar-sesion">Cerrar sesión</a>
+    <% } %>
+  </nav>
+</header>
+
+  <main class="catalogo">
+    <% if (motos && motos.length > 0) { %>
+      <% motos.forEach(moto => { %>
+        <div class="moto-card">
+          <img src="/images/<%= moto.imagen %>" alt="<%= moto.nombre %>">
+          <h2><%= moto.nombre %></h2>
+          <p><%= moto.descripcion %></p>
+          <p><strong>$<%= moto.precio %></strong></p>
+          <form action="/comprar/<%= moto.id %>" method="POST">
+            <button type="submit">Comprar</button>
+          </form>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p class="sin-motos">No hay motos registradas en este momento.</p>
+    <% } %>
+  </main>
+
+  <footer>
+    <p>© 2025 Rough Motorway - Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>

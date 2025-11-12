@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis pedidos | Rough Motorway</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+  <h1>ROUGH MOTORWAY</h1>
+  <nav>
+    <a href="/">Inicio</a>
+    <a href="/catalogo">Catálogo</a>
+    <a href="/custom">Custom</a>
+    <a href="/pedidos">Pedidos</a>
+    <a href="/seguimiento">Seguimiento</a>
+
+    <% if (!usuario) { %>
+      <a href="/login">Iniciar Sesión</a>
+      <a href="/registro">Registro</a>
+    <% } else { %>
+      <span class="usuario-icono" title="Usuario logueado">
+        👤 <%= usuario.nombre %>
+      </span>
+      <a href="/logout" class="cerrar-sesion">Cerrar sesión</a>
+    <% } %>
+  </nav>
+</header>
+
+  <main class="orders">
+    <h2>Mis pedidos</h2>
+
+    <% if (pedidos && pedidos.length > 0) { %>
+      <% pedidos.forEach(p => { %>
+        <div class="order-card">
+          <h3><%= p.moto_nombre %></h3>
+          <p><strong>Estado:</strong> <%= p.estado %></p>
+          <p><strong>Precio:</strong> $<%= p.precio %></p>
+          <p><strong>Fecha:</strong> <%= p.fecha_pedido.toLocaleDateString() %></p>
+          <a href="/seguimiento/<%= p.id %>">Ver seguimiento</a>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p class="no-orders">No tenés pedidos registrados.</p>
+    <% } %>
+  </main>
+
+  <footer>
+    <p>© 2025 Rough Motorway - Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>
